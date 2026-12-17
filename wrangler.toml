@@ -3,22 +3,7 @@ main = "_worker.js"  # 你的 JS 逻辑代码
 compatibility_date = "2026-11-28"
 keep_vars = true
 minify = true
-# pages中环境变量需要手动填写并重试部署才会生效，worker环境变量和路由自定义域名这些建议直接使用wrangler.toml文件来配置
-# --- worker环境变量配置 ---
-[vars]
-# VLESS 的 UUID
-UUID = "d342d11e-d424-4583-b36e-524ab1f0afa4"
-# Trojan 的密码
-PASSWORD = "666"
-# SS使用aes128gcm加密的密码
-SSPASS = "666"
-# S5和HTTP 入站验证用户名 
-S5HTTPUSER = "admin"
-# S5和HTTP入站验证密码
-S5HTTPPASS = "123456"
-# 付费worker 可设置cpu时间限制
-[limits]
-cpu_ms = 300000
+# 在 Cloudflare Workers Secrets 中配置 UUID、PASSWORD、SSPASS、S5HTTPUSER 和 S5HTTPPASS。
 
 #放置
 # 更多位置去查询云主机区域位置.csv
@@ -52,6 +37,3 @@ head_sampling_rate = 1
 type = "CompiledWasm"
 globs = ["**/*.wasm"]
 fallthrough = true
-# --- 每次部署前自动加盐混淆 WASM ---
-[build]
-command = "node -e \"const fs=require('fs'),c=require('crypto'),n=16+(Math.random()*110|0);fs.appendFileSync('protocol.wasm',Buffer.concat([Buffer.from([0,n+2,1,115]),c.randomBytes(n)]))\""
